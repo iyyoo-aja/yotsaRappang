@@ -1,4 +1,28 @@
+"yse client"
+
+import {useState} from "react";
+
 export default function Hero() {
+    const [rotation, setRotation] = useState({ x: 0, y: 0 });
+
+  const handleMouseMove = (e) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+
+    const centerX = rect.width / 2;
+    const centerY = rect.height / 2;
+
+    setRotation({
+      x: ((y - centerY) / centerY) * -12,
+      y: ((x - centerX) / centerX) * 12,
+    });
+  };
+
+    const handleMouseLeave = () => {
+    setRotation({ x: 0, y: 0 });
+  };
   return (
     <header className="relative w-full overflow-hidden py-section-gap-mobile md:py-section-gap-desktop">
       {/* Motif batik, tiled, sebagai tekstur latar */}
@@ -27,12 +51,27 @@ export default function Hero() {
             </a>
         </div>
 
-        <div className="relative z-10 flex-1 min-w-0 w-full aspect-square md:aspect-[4/3] rounded-3xl overflow-hidden shadow-2xl bg-surface">
-          <img
-            alt="Gradient Aesthetic Hero"
-            className="w-full h-full object-cover"
-            src="/yotsatrans.png"
-          />
+ {/* 3D Tilt Image */}
+        <div
+          className="relative z-10 flex-1 min-w-0 w-full aspect-square md:aspect-[4/3] rounded-3xl"
+          style={{ perspective: "1000px" }}
+          onMouseMove={handleMouseMove}
+          onMouseLeave={handleMouseLeave}
+        >
+          <div
+            className="w-full h-full rounded-3xl overflow-hidden shadow-2xl bg-surface"
+            style={{
+              transform: `rotateX(${rotation.x}deg) rotateY(${rotation.y}deg)`,
+              transition: "transform 150ms ease-out",
+              transformStyle: "preserve-3d",
+            }}
+          >
+            <img
+              alt="Jajanan Favorit"
+              className="w-full h-full object-cover"
+              src="/yotsatrans.png"
+            />
+          </div>
         </div>
       </div>
     </header>
