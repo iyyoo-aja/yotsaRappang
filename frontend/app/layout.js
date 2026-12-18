@@ -1,6 +1,7 @@
 import { Plus_Jakarta_Sans } from "next/font/google";
 import Footer from "@/components/Footer";
 import Navbar from "@/components/Navbar";
+import Fadein from "@/components/animations/fadeIn";
 import "./globals.css";
 
 const plusJakartaSans = Plus_Jakarta_Sans({
@@ -28,7 +29,9 @@ export default function RootLayout({ children }) {
       <body className="bg-background text-on-background font-body-md antialiased pt-16 md:pt-20 flex flex-col min-h-screen overflow-x-hidden">
         <Navbar />
         {children}
+        <Fadein delay={0.2} duration={0.7} direction="up" className="w-full">
         <Footer />
+        </Fadein>
       </body>
     </html>
   );
